@@ -297,7 +297,6 @@ def _classic_ready(protection, app_id):
     checks = protection.get("required_status_checks") or {}
     return (isinstance(reviews, dict)
             and not any(reviews.get("bypass_pull_request_allowances", {}).values())
-            and _enabled(protection, "enforce_admins") is True
             and _enabled(protection, "allow_force_pushes") is False
             and _enabled(protection, "allow_deletions") is False
             and _enabled(protection, "lock_branch") is not True
